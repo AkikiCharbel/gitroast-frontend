@@ -84,7 +84,7 @@ export function UnlockReportCard({ analysisId, totalIssues }: UnlockReportCardPr
 
           <p className="flex items-center gap-1 text-xs text-text-subtle">
             <Lock className="h-3 w-3" />
-            Secure payment via Stripe
+            Secure payment via Paddle
           </p>
         </div>
       </CardContent>

@@ -1,7 +1,71 @@
-import { describe, it, expect } from 'vitest';
-import { formatScore, formatPrice, formatNumber, getPriorityClass } from './formatting';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import {
+  formatScore,
+  formatPrice,
+  formatNumber,
+  getPriorityClass,
+  formatDate,
+  formatDateTime,
+  formatRelativeTime,
+  formatTimeEstimate,
+} from './formatting';
 
 describe('formatting', () => {
+  describe('formatDate', () => {
+    it('should format ISO date string to readable format', () => {
+      expect(formatDate('2024-01-15T10:30:00Z')).toBe('Jan 15, 2024');
+    });
+
+    it('should handle different months', () => {
+      expect(formatDate('2024-06-01T00:00:00Z')).toBe('Jun 1, 2024');
+      expect(formatDate('2024-12-25T00:00:00Z')).toBe('Dec 25, 2024');
+    });
+  });
+
+  describe('formatDateTime', () => {
+    it('should format ISO date string with time', () => {
+      const result = formatDateTime('2024-01-15T10:30:00Z');
+      expect(result).toContain('Jan 15, 2024');
+    });
+
+    it('should include time in result', () => {
+      const result = formatDateTime('2024-01-15T14:30:00Z');
+      expect(result).toMatch(/\d{1,2}:\d{2}/);
+    });
+  });
+
+  describe('formatRelativeTime', () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+      vi.setSystemTime(new Date('2024-01-15T12:00:00Z'));
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it('should format recent dates as relative time', () => {
+      const result = formatRelativeTime('2024-01-15T11:00:00Z');
+      expect(result).toContain('hour');
+    });
+
+    it('should add suffix', () => {
+      const result = formatRelativeTime('2024-01-14T12:00:00Z');
+      expect(result).toContain('ago');
+    });
+  });
+
+  describe('formatTimeEstimate', () => {
+    it('should convert to lowercase', () => {
+      expect(formatTimeEstimate('30 Minutes')).toBe('30 minutes');
+      expect(formatTimeEstimate('1 HOUR')).toBe('1 hour');
+    });
+
+    it('should handle already lowercase', () => {
+      expect(formatTimeEstimate('2 hours')).toBe('2 hours');
+    });
+  });
+
   describe('formatScore', () => {
     it('should format score as fraction', () => {
       expect(formatScore(75)).toBe('75 / 100');

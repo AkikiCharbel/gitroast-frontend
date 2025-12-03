@@ -12,24 +12,25 @@ The frontend requires a running backend API. The following endpoints must be imp
 - `GET /api/analysis/:uuid` - Get analysis results
 - `GET /api/analysis/:uuid/status` - Poll analysis status
 - `GET /api/analysis/:uuid/full` - Get full report (requires payment)
-- `POST /api/checkout/create` - Create Stripe checkout session
-- `POST /api/webhook/stripe` - Stripe webhook handler
+- `POST /api/checkout/create` - Create Paddle checkout session
+- `POST /api/webhook/paddle` - Paddle webhook handler
 
 **Blocker**: Frontend is fully implemented but cannot function without backend API.
 
 ## Payment Integration
 
-### Stripe Configuration
+### Paddle Configuration
 
-- Stripe publishable key not configured
+- Paddle vendor ID not configured
 - Webhook endpoint needs to be set up on backend
 - Success URL needs to match deployment URL
 
 **Required Environment Variables (Backend)**:
 ```
-STRIPE_SECRET_KEY=sk_xxx
-STRIPE_WEBHOOK_SECRET=whsec_xxx
-STRIPE_PRICE_ID=price_xxx
+PADDLE_VENDOR_ID=xxx
+PADDLE_API_KEY=xxx
+PADDLE_WEBHOOK_SECRET=pdl_xxx
+PADDLE_PRICE_ID=pri_xxx
 ```
 
 ## Missing Features (Nice-to-Have)
@@ -165,7 +166,7 @@ WCAG 2.1 Level AA compliance.
 | Blocker | Priority | Status |
 |---------|----------|--------|
 | Backend API | Critical | Blocked |
-| Stripe Config | Critical | Pending backend |
+| Paddle Config | Critical | Pending backend |
 | Analytics | High | Not started |
 | E2E Tests | Medium | Not started |
 | PWA | Low | Not planned for MVP |

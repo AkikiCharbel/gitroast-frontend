@@ -55,11 +55,11 @@ export interface CreateCheckoutRequest {
 }
 
 /**
- * Response from creating a checkout session
+ * Response from creating a Paddle checkout session
  */
 export interface CreateCheckoutResponse {
   checkout_url: string;
-  session_id: string;
+  transaction_id: string;
 }
 
 /**

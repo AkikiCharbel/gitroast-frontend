@@ -154,12 +154,12 @@ export const handlers = [
     });
   }),
 
-  // Create checkout session
+  // Create Paddle checkout session
   http.post(`${API_BASE_URL}/checkout/create`, () => {
     return HttpResponse.json({
       data: {
-        checkout_url: 'https://checkout.stripe.com/test',
-        session_id: 'cs_test_123',
+        checkout_url: 'https://checkout.paddle.com/test',
+        transaction_id: 'txn_test_123',
       },
     });
   }),
